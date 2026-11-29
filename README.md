@@ -25,6 +25,8 @@ readable, not so anything discovers them. Antigravity discovers a skill by
 | Skill | Category | Trigger (when the agent loads it) | Ships |
 |---|---|---|---|
 | [`nextjs-production-stack`](skills/web/nextjs-production-stack/SKILL.md) | web | any Next.js App Router work: new project, feature, page/route, form, auth, DB schema, tests, Vercel deploy | `templates/AGENTS.md` project rule |
+| [`web-scraping`](skills/web/web-scraping/SKILL.md) | web | scraping, crawling, data extraction, browser-automation bots, bypassing blocks, or turning a URL into structured data | `references/` + `scripts/` (`probe_tools.py`, `scraper_template.py`) |
+| [`pdf-design`](skills/design/pdf-design/SKILL.md) | design | building polished multi-page Bangla/English PDF reports as HTML+Chromium (audit reports, ebooks, proposals, playbooks) | `references/` (`design-system.css`, `components.md`) + `assets/fonts/` |
 
 <!-- add a row per new skill; keep the Trigger column short and concrete -->
 
