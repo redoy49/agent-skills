@@ -86,6 +86,19 @@ Existing `src/` projects: same shape under `src/` (`src/app/`, `src/components/`
 
 ## 4. UI
 
+### Design-first workflow & visual rules
+- **Ask about Three.js first**: Before designing or writing UI code for a new site, ask the user whether they want a Three.js website.
+- **Design as pictures before coding (one section at a time)**: Do not write code directly. Design the page visually first by generating **10 pictures/variations for each individual section** — work on **one section at a time**, never a full-page image all at once. Wait for confirmation before moving to the next section or writing code.
+- **Color palette**: Stick to **one background color, one text color, and one accent color**.
+- **Layout**: Prefer a clean, **modern bento layout** where appropriate.
+- **Border gradients**: Use **sharp, thin border gradients** (e.g., `1px`) in the UI design — never thick or fat borders.
+- **No clipping**: Ensure there is no clipping across the page (text, media, borders, shadows, or interactive elements must not be unintentionally cut off on any viewport).
+- **Scroll effects**: Use a subtle **parallax background on scroll** effect where appropriate (while respecting `prefers-reduced-motion`).
+- **Animations**: Animate **element by element**, **word by word** for key headings/copy, and use smooth **slide-in** transitions with **40–90ms** stagger/motion delays — **never use bounce** for motion (and always respect `prefers-reduced-motion`).
+- **Media**: You can generate/create your own images and videos for media assets.
+- **Logo workflow**: First create the logo as a **transparent PNG**; once the user confirms it, create/convert it as an **SVG**.
+
+### Implementation stack
 - Tailwind for styling; shadcn/ui components as the base primitives, customized via the project's theme tokens (CSS variables) rather than one-off inline overrides scattered across files.
 - react-icons for iconography (pick one icon set per project, e.g. `react-icons/lu` or `/hi2`, and stay consistent).
 - Motion (motion.dev, formerly Framer Motion) for animation; keep animated components client-side and small, and respect `prefers-reduced-motion`.
