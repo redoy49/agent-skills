@@ -11,9 +11,13 @@ with a `SKILL.md`; the agent reads its `description` to decide when to load it.
 ```
 skills/<category>/<skill-name>/
 ├── SKILL.md              # required: YAML frontmatter (name + description) + body
+├── assets/               # optional: fonts, images, and static binary assets
 ├── templates/            # optional: files copied into a project (rules, docs)
-├── references/           # optional: bulky docs the agent reads on demand
+├── references/           # optional: bulky docs, CSS, and component snippets
 └── scripts/              # optional: helpers the skill tells the agent to run
+
+# Or packaged as a portable zip archive:
+skills/<category>/<skill-name>.skill
 ```
 
 `<category>` is loose (`web`, `media`, `automation`, ...) — it exists so 20 skills stay
@@ -27,6 +31,7 @@ readable, not so anything discovers them. Antigravity discovers a skill by
 | [`nextjs-production-stack`](skills/web/nextjs-production-stack/SKILL.md) | web | any Next.js App Router work: new project, feature, page/route, form, auth, DB schema, tests, Vercel deploy | `templates/AGENTS.md` project rule |
 | [`web-scraping`](skills/web/web-scraping.skill) | web | scraping, crawling, data extraction, browser-automation bots, bypassing blocks, or turning a URL into structured data | `web-scraping.skill` archive |
 | [`pdf-designs`](skills/design/pdf-designs.skill) | design | building polished multi-page Bangla/English PDF reports as HTML+Chromium (audit reports, ebooks, proposals, playbooks) | `pdf-designs.skill` archive |
+| [`pdf-design-skill2`](skills/design/pdf-design-skill2/SKILL.md) | design | upgraded Orange Report v2 PDFs: Bento cover, round logo, `Idea01Icon` bullets/badges, `MessageCircleIcon`/`AccountSmallIcon`, `.vflow` diagrams & `.sms-cmp` cards | `SKILL.md` + `assets/fonts/` + `references/` + [`pdf-design-skill2.skill`](skills/design/pdf-design-skill2.skill) |
 
 <!-- add a row per new skill; keep the Trigger column short and concrete -->
 
@@ -35,12 +40,15 @@ readable, not so anything discovers them. Antigravity discovers a skill by
 ```bash
 # Antigravity (global, all projects)
 ./install.sh skills/web/nextjs-production-stack
+./install.sh skills/design/pdf-design-skill2
 
 # Antigravity (project only, shared with the team via VCS)
 ./install.sh skills/web/nextjs-production-stack .agents/skills
+./install.sh skills/design/pdf-design-skill2 .agents/skills
 
 # Hermes Agent
 cp -r skills/web/nextjs-production-stack ~/AppData/Local/hermes/skills/
+cp -r skills/design/pdf-design-skill2 ~/AppData/Local/hermes/skills/
 ```
 
 After a **global** install, restart Antigravity once — new skill directories are
