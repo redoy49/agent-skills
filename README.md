@@ -15,9 +15,6 @@ skills/<category>/<skill-name>/
 ├── templates/            # optional: files copied into a project (rules, docs)
 ├── references/           # optional: bulky docs, CSS, and component snippets
 └── scripts/              # optional: helpers the skill tells the agent to run
-
-# Or packaged as a portable zip archive:
-skills/<category>/<skill-name>.skill
 ```
 
 `<category>` is loose (`web`, `media`, `automation`, ...) — it exists so 20 skills stay
@@ -29,9 +26,9 @@ readable, not so anything discovers them. Antigravity discovers a skill by
 | Skill | Category | Trigger (when the agent loads it) | Ships |
 |---|---|---|---|
 | [`nextjs-production-stack`](skills/web/nextjs-production-stack/SKILL.md) | web | any Next.js App Router work: new project, feature, page/route, form, auth, DB schema, tests, Vercel deploy | `templates/AGENTS.md` project rule |
-| [`web-scraping`](skills/web/web-scraping.skill) | web | scraping, crawling, data extraction, browser-automation bots, bypassing blocks, or turning a URL into structured data | `web-scraping.skill` archive |
-| [`pdf-designs`](skills/design/pdf-designs.skill) | design | building polished multi-page Bangla/English PDF reports as HTML+Chromium (audit reports, ebooks, proposals, playbooks) | `pdf-designs.skill` archive |
-| [`pdf-design-skill2`](skills/design/pdf-design-skill2/SKILL.md) | design | upgraded Orange Report v2 PDFs: Bento cover, round logo, `Idea01Icon` bullets/badges, `MessageCircleIcon`/`AccountSmallIcon`, `.vflow` diagrams & `.sms-cmp` cards | `SKILL.md` + `assets/fonts/` + `references/` + [`pdf-design-skill2.skill`](skills/design/pdf-design-skill2.skill) |
+| [`web-scraping`](skills/web/web-scraping/SKILL.md) | web | scraping, crawling, data extraction, browser-automation bots, bypassing blocks, or turning a URL into structured data | `references/` + `scripts/` |
+| [`pdf-design`](skills/design/pdf-design/SKILL.md) | design | building polished multi-page Bangla/English PDF reports as HTML+Chromium (audit reports, ebooks, proposals, playbooks) | `assets/fonts/` + `references/` |
+| [`pdf-design-skill2`](skills/design/pdf-design-skill2/SKILL.md) | design | upgraded Orange Report v2 PDFs: Bento cover, round logo, `Idea01Icon` bullets/badges, `MessageCircleIcon`/`AccountSmallIcon`, `.vflow` diagrams & `.sms-cmp` cards | `assets/fonts/` + `references/` |
 
 <!-- add a row per new skill; keep the Trigger column short and concrete -->
 
