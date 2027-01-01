@@ -456,9 +456,9 @@ Add `lav-card` alongside `issue` (`<div class="issue lav-card">`) on alternating
 
 # v2.1 Additions: MacBook Window Card, Lucide/Feather Icons & ECharts / AntV G2
 
-## MacBook-Style Window Card (`.mac-win`)
+## MacBook-Style Window Card (`.mac-win` — Terminal / Code / Prompts ONLY)
 
-Use for terminal output previews, config previews, AND wrapping charts so every visual panel shares the same clean macOS-style header (3 round dots `#FF5F56`, `#FFBD2E`, `#27C93F` + linear-gradient bar):
+Use `.mac-win` **exclusively** for CLI terminal output previews, code snippets, config previews, and AI prompt examples. Do **not** wrap charts or data graphs inside `.mac-win` — charts belong inside clean `.glass-peach` / `.glass-lav` / `.card` containers:
 
 ```html
 <div class="mac-win">
@@ -468,22 +468,22 @@ Use for terminal output previews, config previews, AND wrapping charts so every 
       <i style="background:#FFBD2E"></i>
       <i style="background:#27C93F"></i>
     </div>
-    <span class="mac-title">Chart or Terminal Title</span>
-    <span class="chip solid" style="font-size:9.5px;line-height:1.5">Badge</span>
+    <span class="mac-title">command or config.yaml</span>
+    <span class="chip solid" style="font-size:9.5px;line-height:1.5">Preview</span>
   </div>
   <div class="mac-body">
-    <!-- Terminal rows or ECharts/G2 container -->
+    <!-- Terminal lines, code, or prompts ONLY -->
   </div>
 </div>
 ```
 
 ## Lucide / Feather Icon Guidance (`24x24` stroke-only)
 
-Prefer **Lucide** (`lucide.dev`, ISC) and **Feather** (`feathericons.com`, MIT) stroke-only SVGs (`stroke-width="2"`, `fill="none"`) for UI, CLI, git, security, and infrastructure cards (`shield`, `zap`, `cpu`, `terminal`, `git-branch`, `git-commit`, `layers`, `database`, `lock`, `credit-card`, `users`, `alert-triangle`, `check-circle`). Never use flat dark solid rectangles inside diagrams — apply `.grad-mint`, `.grad-peach-soft`, `.grad-lav-soft`, or `.grad-mint-solid` linear gradients instead.
+Prefer **Lucide** (`lucide.dev`, ISC) and **Feather** (`feathericons.com`, MIT) stroke-only SVGs (`stroke-width="2"`, `fill="none"`) for UI, CLI, git, security, and infrastructure cards (`shield`, `zap`, `cpu`, `terminal`, `git-branch`, `git-commit`, `layers`, `database`, `lock`, `credit-card`, `users`, `alert-triangle`, `check-circle`). Never use flat dark solid rectangles inside diagrams — apply **Liquid Glass** (`.glass-mint`, `.glass-peach`, `.glass-lav`) or soft linear gradients (`.grad-mint`, `.grad-peach-soft`, `.grad-lav-soft`) over `.page-ambient`.
 
 ## Chart Libraries (Apache ECharts 6 SVG + AntV G2 Liquid)
 
-Load `echarts@6` (required for `chord`, `radar`, `gauge`, and `borderRadius` rounded doughnut) and `@antv/g2@5` (for `type: 'liquid'` water-wave diagrams). Always set `renderer: 'svg'` and `animation: false` in ECharts so Chromium prints crisp vector graphics with zero mid-animation frames:
+Load `echarts@6` (for `chord`, `radar`, `gauge`, and `borderRadius` rounded doughnut) and `@antv/g2@5` (for `type: 'liquid'` water-wave diagrams) inside clean `.glass-peach` / `.glass-lav` chart cards. Always set `renderer: 'svg'` and `animation: false` in ECharts, and use crisp `#FFFFFF` centered text inside filled orange Liquid Water-Wave circles:
 
 ```javascript
 // Rounded-corner Doughnut (ECharts)

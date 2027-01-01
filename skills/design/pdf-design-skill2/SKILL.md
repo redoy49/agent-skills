@@ -20,11 +20,13 @@ An upgraded, non-destructive evolution of the **Orange Report** design system (`
 2. **Icon Set (`Lucide` / `Feather` + `ICONS_V2` in `references/components.md`):**
    - Use **Lucide** (`lucide.dev`, ISC) and **Feather** (`feathericons.com`, MIT) `24x24` stroke-only icons (`stroke-width: 2`, `fill="none"`) across cards, diagrams, and technical UIs alongside `Idea01Icon`, `MessageCircleIcon`, and `AccountSmallIcon`.
    - Keep the MIT / Lucide / Feather / Hugeicons attribution comment in generated HTML.
-3. **MacBook Window Frame (`.mac-win`) & Soft Linear Gradients:**
-   - Wrap terminal previews and data visualizations in `.mac-win` (3 round macOS dots `#FF5F56`, `#FFBD2E`, `#27C93F` + linear-gradient `.mac-head` + `.mac-body`).
-   - **Never** put harsh flat solid boxes inside flow diagrams; always use soft linear gradients (`.grad-mint`, `.grad-peach-soft`, `.grad-lav-soft`, `.grad-mint-solid`).
-4. **Vector Charts (`Apache ECharts 6` + `AntV G2 5`):**
-   - For rich benchmark/analytics visuals inside `.mac-win` cards, use **Apache ECharts 6** (`renderer: 'svg'`, `animation: false`) for **Rounded-Corner Doughnut**, **Customized Radar**, **Metric Gauge**, and **Chord** diagrams, or **AntV G2 5** for **Liquid Water-Wave** metrics (`animate: false`).
+3. **MacBook Window Frame (`.mac-win` — Terminal / Code / Prompts ONLY):**
+   - Use `.mac-win` (3 round macOS dots `#FF5F56`, `#FFBD2E`, `#27C93F` + linear-gradient `.mac-head`) **strictly** for CLI terminal output, code blocks, config snippets, and AI prompt cards — never for charts.
+4. **Liquid Glass UI & Soft Linear Gradients:**
+   - For digital-first PDFs (read on screen), apply `.glass-card`, `.glass-peach`, `.glass-lav`, and `.glass-mint` (`backdrop-filter: blur(12px)`, translucent linear gradients, specular borders, xs shadow) over `.page-ambient`.
+   - **Never** use harsh flat dark solid blocks inside diagrams or flow cards.
+5. **Vector Charts (`Apache ECharts 6` + `AntV G2 5`):**
+   - Place **Apache ECharts 6** (`renderer: 'svg'`, `animation: false` — Rounded Doughnut, Radar, Gauge, Chord) and **AntV G2 5** (`type: 'liquid'` water-wave with `#FFFFFF` label text on orange fill) inside clean `.glass-peach` / `.glass-lav` chart cards. Keep visuals higher than prose.
 5. **Visual Flow, Zero-Gap Flex Balance & Fonts:**
    - Use `.vflow`, `.sms-cmp`, alternating `.issue` / `.issue.lav-card`, `.pgnum-v2` (`76px`), and `.phead` + `.pbody` (`justify-content: space-between`) so pages never leave large blank bottom gaps **without** inventing filler text.
    - Default to `SolaimanLipi` (`'Inter','Solaiman',sans-serif`), or use Google Fonts (`Tiro Bangla` + `Hind Siliguri` + `Plus Jakarta Sans` + `JetBrains Mono`) when requested. Run a `/humanizer` pass on all prose.
