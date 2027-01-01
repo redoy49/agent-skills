@@ -3,8 +3,9 @@ name: codewarden
 description: >-
   Use when setting up, upgrading, or auditing a project's linting, formatting,
   typechecking, Git hooks, CI merge gates, AI code review (OpenCodeReview ocr,
-  CodeRabbit), and token-saving AI dev stack (agy-fast, rtk, trace-mcp) across
-  new Next.js/TypeScript apps, existing JavaScript/JSX repos, or Python projects.
+  CodeRabbit, optional Kodus AI), and token-saving AI dev stack (agy-fast, rtk,
+  trace-mcp) across new Next.js/TypeScript apps, existing JavaScript/JSX repos,
+  or Python projects.
 ---
 
 # CodeWarden — Dev Quality Gate & AI Stack
@@ -24,7 +25,8 @@ on new TypeScript and Python projects.
 | **Python (+ Shell)** | `Ruff` | Use `templates/ruff.toml`. Add `ShellCheck` in CI only if `.sh` files exist. |
 | **Git Local Gate** | `husky` + `lint-staged` | `pre-commit`: staged files only. `pre-push`: `tsc --noEmit` (if TS) + `build` + `test`. |
 | **Local Pre-PR AI Review** | `@alibaba-group/open-code-review` (`ocr`) | **Primary:** `ocr review --from main` (own API key). **Secondary:** `ocr delegate` (credit-saver). |
-| **GitHub PR Bot & CI** | `CodeRabbit` + GitHub Actions | `templates/coderabbit.yaml` (`assertive` full power for public repos; `chill` + `auto_pause: 2` for private repos) + `templates/ci-node.yml` / `ci-python.yml`. |
+| **GitHub PR Bot & CI** | `CodeRabbit` + GitHub Actions | `templates/coderabbit.yaml` (`assertive` full power for public repos; `chill` + `auto_pause: 2` for private repos) + `templates/ci-node.yml` / `ci-python.yml`. Requires one-time `github.com/apps/coderabbitai` install. |
+| **Optional Fallback Bot** | `Kodus AI` (`kodustech/kodus-ai`, Cloud BYOK) | Use for high-volume private repos (>50 PRs/mo) or custom `Kody Rules` (10 rules free). Cloud BYOK only — never local Docker on <16 GB RAM PCs. |
 
 **Excluded (do not install):** `reviewdog`, `standard`, `rome/tools`, `alexgreensh/token-optimizer`, `colbymchenry/codegraph`, `codebase-memory-mcp`, `code-review-graph`, `oraios/serena`, `ast-grep`.
 
@@ -42,6 +44,7 @@ node <skill-path>/scripts/doctor.mjs
 2. **agy-fast:** install `INK-Q/agy-fast` rules into your global Antigravity config.
 3. **trace-mcp:** `npm install -g trace-mcp`, register default `serve` (11 tools) in `~/.gemini/config/mcp_config.json`. On Windows, match drive-letter casing between `trace add` and your workspace path.
 4. **OpenCodeReview:** `npm install -g @alibaba-group/open-code-review` (`ocr config` for `ocr review`, or use `ocr delegate`).
+5. **GitHub Bots (One-Time App Install):** Authorize `github.com/apps/coderabbitai` on your GitHub account/repos so `.coderabbit.yaml` auto-runs on PRs. Optionally authorize Kodus Cloud BYOK for high-volume private repos.
 
 ---
 
@@ -59,7 +62,7 @@ Inspect `package.json`, `tsconfig.json`, and `pyproject.toml` before touching co
 ### Existing JavaScript / JSX (No TypeScript)
 1. Run `trace add` in the project root.
 2. Keep existing `eslint`; do **not** run bulk format across untouched files and do **not** force `tsc`.
-3. Add `husky` + `lint-staged` (`pre-commit`: `eslint --fix` on staged `*.{js,jsx}` only; `pre-push`: `npm run lint && npm run build`).
+3. Add `husky` + `lint-staged` (`pre-commit`: `"*.{js,jsx}": ["eslint --fix"]` on staged files only; `pre-push`: `npm run lint && npm run build`).
 4. Copy [templates/coderabbit.yaml](./templates/coderabbit.yaml) -> `.coderabbit.yaml` and [templates/ci-node.yml](./templates/ci-node.yml) -> `.github/workflows/ci.yml`.
 
 ### Python

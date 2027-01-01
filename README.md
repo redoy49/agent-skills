@@ -29,7 +29,7 @@ readable, not so anything discovers them. Antigravity discovers a skill by
 | [`web-scraping`](skills/web/web-scraping/SKILL.md) | web | scraping, crawling, data extraction, browser-automation bots, bypassing blocks, or turning a URL into structured data | `references/` + `scripts/` |
 | [`pdf-design`](skills/design/pdf-design/SKILL.md) | design | building polished multi-page Bangla/English PDF reports as HTML+Chromium (audit reports, ebooks, proposals, playbooks) | `assets/fonts/` + `references/` |
 | [`pdf-design-skill2`](skills/design/pdf-design-skill2/SKILL.md) | design | upgraded Orange Report v2 PDFs: Bento cover, round logo, `Idea01Icon` bullets/badges, `MessageCircleIcon`/`AccountSmallIcon`, `.vflow` diagrams & `.sms-cmp` cards | `assets/fonts/` + `references/` |
-| [`codewarden`](skills/dev/codewarden/SKILL.md) | dev | setting up or auditing `Biome`, `ESLint`, `Ruff`, `tsc`, `husky`+`lint-staged`, CI, `ocr`, `CodeRabbit`, `agy-fast`, `rtk`, and `trace-mcp` | `templates/` + `scripts/doctor.mjs` |
+| [`codewarden`](skills/dev/codewarden/SKILL.md) | dev | setting up or auditing `Biome`, `ESLint`, `Ruff`, `tsc`, `husky`+`lint-staged`, CI, `ocr`, `CodeRabbit`, optional `Kodus AI`, `agy-fast`, `rtk`, and `trace-mcp` | `templates/` + `scripts/doctor.mjs` |
 
 <!-- add a row per new skill; keep the Trigger column short and concrete -->
 
