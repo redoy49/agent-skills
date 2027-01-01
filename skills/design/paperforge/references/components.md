@@ -302,7 +302,7 @@ with `pdftoppm`, and visually review every page before calling it done.
 
 ---
 
-# pdf-design-skill2 Additions (All New Icons & Components)
+# PaperForge Additions (All New Icons & Components)
 
 ## Extended Icon Set (with Custom User SVGs & AnimateIcons/Hugeicons)
 

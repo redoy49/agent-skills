@@ -131,7 +131,7 @@ ul.bl li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6p
 .cover .who b{font-weight:700;font-size:12.5px}
 
 
-/* === pdf-design-skill2 Additions (non-destructive) === */
+/* === PaperForge Additions (non-destructive) === */
 .issue.lav-card{background:var(--lav)}
 .bl2{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
 .bl2 li{font-size:11px;line-height:1.5;margin-bottom:3px}

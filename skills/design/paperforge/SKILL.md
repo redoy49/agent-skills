@@ -1,15 +1,15 @@
 ---
-name: pdf-design-skill2
+name: paperforge
 description: Upgraded reusable visual design system ("Orange Report v2") for building polished multi-page Bangla/English PDF proposals, ebooks, audit reports, and playbooks as HTML+Chromium. Preserves every core token, gradient, border, shadow, SolaimanLipi font rule, and component from `pdf-design` while adding the Solid Bento Cover (geometric square grid, round company logo, 7-module bento showcase, creator portfolio/GitHub attribution card), AnimateIcons `Idea01Icon` bullet & highlight badges, static `MessageCircleIcon` and `AccountSmallIcon` SVGs, visual 4-step horizontal flow diagrams (`.vflow`), side-by-side comparison cards (`.sms-cmp`), alternating `--peach`/`--lav` issue cards, and zero-gap page balance QA.
 ---
 
-# PDF Design System v2 — "Orange Report + Bento Cover"
+# PaperForge — PDF Design System v2 ("Orange Report + Bento Cover")
 
 An upgraded, non-destructive evolution of the **Orange Report** design system (`pdf-design`) for turning Bangla/English proposals, ebooks, guidelines, and audit reports into polished, publication-grade multi-page PDFs.
 
 **Golden rule:** Preserve all core tokens from `references/design-system.css` (`--orange: #FF5A28`, `--pnavy: #2D2B6B`, `--peach`, `--lav`, `--bd`, `--sh`, `--radius: 16px`, `--pad-x: 56px`, and `SolaimanLipi` font fallback) without inventing dark/black boxes or left-border accent strips.
 
-## What's New in `pdf-design-skill2` (Additive Upgrades)
+## What's New in `PaperForge` (Additive Upgrades)
 
 1. **Solid Bento Cover (`.cover.geo-cover`):**
    - Geometric square-grid + dot texture (`geo-grid`, `geo-sq-accent`) on `--orange` (`#FF5A28`) — no crop marks or horizontal lines cutting across Bangla glyphs.

@@ -28,7 +28,7 @@ readable, not so anything discovers them. Antigravity discovers a skill by
 | [`nextjs-production-stack`](skills/web/nextjs-production-stack/SKILL.md) | web | any Next.js App Router work: new project, feature, page/route, form, auth, DB schema, tests, Vercel deploy | `templates/AGENTS.md` project rule |
 | [`web-scraping`](skills/web/web-scraping/SKILL.md) | web | scraping, crawling, data extraction, browser-automation bots, bypassing blocks, or turning a URL into structured data | `references/` + `scripts/` |
 | [`pdf-design`](skills/design/pdf-design/SKILL.md) | design | building polished multi-page Bangla/English PDF reports as HTML+Chromium (audit reports, ebooks, proposals, playbooks) | `assets/fonts/` + `references/` |
-| [`pdf-design-skill2`](skills/design/pdf-design-skill2/SKILL.md) | design | upgraded Orange Report v2 PDFs: Bento cover, MacBook `.mac-win` header, Lucide/Feather icons, ECharts 6 / AntV G2 charts, `.vflow`, `.sms-cmp`, soft gradients | `assets/fonts/` + `references/` |
+| [`paperforge`](skills/design/paperforge/SKILL.md) | design | publication-grade Orange Report v2 PDFs: Bento cover, Specular Glass (`.card-*`), Shadow-XS, MacBook `.mac-win`/`.mac-cmd`, Lucide/Feather icons, ECharts 6 / AntV G2 charts | `assets/fonts/` + `references/` |
 | [`codewarden`](skills/dev/codewarden/SKILL.md) | dev | setting up or auditing `Biome`, `ESLint`, `Ruff`, `tsc`, `husky`+`lint-staged`, CI, `ocr`, `CodeRabbit`, optional `Kodus AI`, `agy-fast`, `rtk`, and `trace-mcp` | `templates/` + `scripts/doctor.mjs` |
 
 <!-- add a row per new skill; keep the Trigger column short and concrete -->
@@ -38,15 +38,15 @@ readable, not so anything discovers them. Antigravity discovers a skill by
 ```bash
 # Antigravity (global, all projects)
 ./install.sh skills/web/nextjs-production-stack
-./install.sh skills/design/pdf-design-skill2
+./install.sh skills/design/paperforge
 
 # Antigravity (project only, shared with the team via VCS)
 ./install.sh skills/web/nextjs-production-stack .agents/skills
-./install.sh skills/design/pdf-design-skill2 .agents/skills
+./install.sh skills/design/paperforge .agents/skills
 
 # Hermes Agent
 cp -r skills/web/nextjs-production-stack ~/AppData/Local/hermes/skills/
-cp -r skills/design/pdf-design-skill2 ~/AppData/Local/hermes/skills/
+cp -r skills/design/paperforge ~/AppData/Local/hermes/skills/
 ```
 
 After a **global** install, restart Antigravity once — new skill directories are
