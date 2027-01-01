@@ -1,15 +1,33 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Full-power best-practice preset for public / open-source repositories.
+# Note for private repos (50 free Carrot credits/month): switch `profile` to "chill",
+# `sequence_diagrams` to false, and `auto_pause_after_reviewed_commits` to 2.
+
 language: "en-US"
+early_access: false
+enable_free_tier: true
+
 reviews:
-  profile: "quiet"
+  profile: "assertive"
   request_changes_workflow: false
   high_level_summary: true
-  poem: false
   review_status: true
   collapse_walkthrough: true
-  auto_review:
+  changed_files_summary: true
+  sequence_diagrams: true
+  estimate_code_review_effort: true
+  assess_linked_issues: true
+  related_issues: true
+  related_prs: true
+  suggested_labels: true
+  poem: false
+  in_progress_fortune: false
+  enable_prompt_for_ai_agents: true
+  abort_on_close: true
+
+  slop_detection:
     enabled: true
-    drafts: false
-    auto_pause_after_reviewed_commits: 2
+
   path_filters:
     - "!package-lock.json"
     - "!pnpm-lock.yaml"
@@ -18,5 +36,89 @@ reviews:
     - "!build/**"
     - "!.next/**"
     - "!coverage/**"
+
+  path_instructions:
+    - path: "**/*.{ts,tsx,js,jsx}"
+      instructions: >-
+        Focus on real bugs, missing auth/permission checks, unvalidated external
+        inputs, race conditions, React hook dependency bugs, and leaked secrets.
+    - path: "**/*.py"
+      instructions: >-
+        Check error handling, resource/subprocess cleanup, async edge cases,
+        input validation, and unsafe shell or file path handling.
+    - path: ".github/workflows/**"
+      instructions: >-
+        Verify least-privilege permissions, pinned action versions, and untrusted
+        pull_request input handling.
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 0
+    drafts: false
+
+  finishing_touches:
+    docstrings:
+      enabled: true
+    unit_tests:
+      enabled: true
+    autofix:
+      enabled: true
+
+  pre_merge_checks:
+    title:
+      mode: "warning"
+    description:
+      mode: "warning"
+    issue_assessment:
+      mode: "warning"
+    docstrings:
+      mode: "warning"
+      threshold: 80
+
+  tools:
+    biome:
+      enabled: true
+    eslint:
+      enabled: true
+    oxc:
+      enabled: true
+    ruff:
+      enabled: true
+    shellcheck:
+      enabled: true
+    gitleaks:
+      enabled: true
+    trufflehog:
+      enabled: true
+    opengrep:
+      enabled: true
+    osvScanner:
+      enabled: true
+    reactDoctor:
+      enabled: true
+    actionlint:
+      enabled: true
+    zizmor:
+      enabled: true
+    trivy:
+      enabled: true
+    hadolint:
+      enabled: true
+    skillspector:
+      enabled: true
+
 chat:
   auto_reply: true
+
+knowledge_base:
+  web_search:
+    enabled: true
+  code_guidelines:
+    enabled: true
+  learnings:
+    scope: "auto"
+  issues:
+    scope: "auto"
+  pull_requests:
+    scope: "auto"

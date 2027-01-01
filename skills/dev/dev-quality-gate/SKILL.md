@@ -24,7 +24,7 @@ on new TypeScript and Python projects.
 | **Python (+ Shell)** | `Ruff` | Use `templates/ruff.toml`. Add `ShellCheck` in CI only if `.sh` files exist. |
 | **Git Local Gate** | `husky` + `lint-staged` | `pre-commit`: staged files only. `pre-push`: `tsc --noEmit` (if TS) + `build` + `test`. |
 | **Local Pre-PR AI Review** | `@alibaba-group/open-code-review` (`ocr`) | **Primary:** `ocr review --from main` (own API key). **Secondary:** `ocr delegate` (credit-saver). |
-| **GitHub PR Bot & CI** | `CodeRabbit` + GitHub Actions | `templates/coderabbit.yaml` (`quiet` profile) + `templates/ci-node.yml` / `ci-python.yml`. |
+| **GitHub PR Bot & CI** | `CodeRabbit` + GitHub Actions | `templates/coderabbit.yaml` (`assertive` full power for public repos; `chill` + `auto_pause: 2` for private repos) + `templates/ci-node.yml` / `ci-python.yml`. |
 
 **Excluded (do not install):** `reviewdog`, `standard`, `rome/tools`, `alexgreensh/token-optimizer`, `colbymchenry/codegraph`, `codebase-memory-mcp`, `code-review-graph`, `oraios/serena`, `ast-grep`.
 
