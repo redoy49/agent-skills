@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Environment doctor for dev-quality-gate.
+ * Environment doctor for codewarden.
  * Checks core CLIs, Antigravity MCP config (trace-mcp vs repomix), and project gates.
  */
 import { execFileSync } from "node:child_process";

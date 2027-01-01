@@ -1,5 +1,5 @@
 ---
-name: dev-quality-gate
+name: codewarden
 description: >-
   Use when setting up, upgrading, or auditing a project's linting, formatting,
   typechecking, Git hooks, CI merge gates, AI code review (OpenCodeReview ocr,
@@ -7,7 +7,7 @@ description: >-
   new Next.js/TypeScript apps, existing JavaScript/JSX repos, or Python projects.
 ---
 
-# Dev Quality Gate & AI Workflow Stack
+# CodeWarden — Dev Quality Gate & AI Stack
 
 Lean, zero-bloat quality and token-optimization workflow for Antigravity and
 multi-agent repositories. Keep legacy JS history safe while enforcing fast gates
