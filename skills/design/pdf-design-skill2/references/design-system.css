@@ -207,29 +207,30 @@ ul.bl li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6p
 .cv-foot b{font-weight:700}
 .sd-contact-logo{width:48px;height:48px;border-radius:50%;background:#fff;object-fit:cover;border:1.5px solid rgba(20,33,61,.12);box-shadow:var(--sh);flex-shrink:0}
 
-/* === v2.1 Upgrades: MacBook Window Frame, Soft Gradients, 76px Page Number & Flex Balance === */
+/* === v2.2 Upgrades: MacBook Window Frame, PDF-Safe Linear Gradients, 76px Page Number & Uniform Gaps === */
 .pgnum-v2{position:absolute;right:48px;top:30px;font-size:76px;font-weight:800;letter-spacing:-0.04em;line-height:1;color:rgba(255,90,40,.18)}
 .inner.flex-col{display:flex;flex-direction:column}
 .phead{flex-shrink:0}
-.pbody{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:14px}
+.pbody{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:16px}
 
-.mac-win{background:#fff;border:1px solid rgba(20,33,61,.12);box-shadow:0 4px 14px rgba(20,33,61,.06);border-radius:var(--radius);overflow:hidden}
-.mac-head{background:linear-gradient(90deg,#EEE9FF 0%,#FFF4F0 100%);border-bottom:1px solid rgba(45,43,107,.12);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mac-win{background:#fff;border:1px solid rgba(20,33,61,.12);box-shadow:0 3px 10px rgba(20,33,61,.06);border-radius:var(--radius);overflow:hidden}
+.mac-head{background:linear-gradient(90deg,#EEE9FF 0%,#FFF4F0 100%);border-bottom:1px solid rgba(45,43,107,.12);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mac-dots{display:flex;gap:6px;align-items:center;flex-shrink:0}
 .mac-dots i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.mac-title{font-family:'JetBrains Mono','Inter','Solaiman',monospace;font-size:10.8px;font-weight:700;color:var(--pnavy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mac-body{padding:12px 14px;background:linear-gradient(180deg,#FAF9FF 0%,#FFFFFF 100%)}
+.mac-title{font-family:'JetBrains Mono','Inter','Solaiman',monospace;font-size:10.5px;font-weight:700;color:var(--pnavy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mac-body{padding:15px 16px;background:#fff}
 
-.grad-mint{background:linear-gradient(135deg,#E7FAF2 0%,#FFFFFF 72%);border:1px solid rgba(47,143,107,.32)}
-.grad-lav-soft{background:linear-gradient(135deg,#EEE9FF 0%,#FFFFFF 72%);border:1px solid rgba(45,43,107,.22)}
-.grad-peach-soft{background:linear-gradient(135deg,#FFEDE6 0%,#FFFFFF 72%);border:1px solid rgba(255,90,40,.28)}
+/* Opaque PDF-safe soft pastel linear gradients (prevents Chromium PDF alpha/backdrop-filter magenta tint bugs) */
+.card-peach,.grad-peach-soft{background:linear-gradient(135deg,#FFEDE6 0%,#FFFFFF 76%);border:1px solid rgba(255,90,40,.20);box-shadow:0 2px 8px rgba(20,33,61,.05);border-radius:var(--radius)}
+.card-lav,.grad-lav-soft{background:linear-gradient(135deg,#EEE9FF 0%,#FFFFFF 76%);border:1px solid rgba(45,43,107,.16);box-shadow:0 2px 8px rgba(20,33,61,.05);border-radius:var(--radius)}
+.card-amber{background:linear-gradient(135deg,#FFF5D6 0%,#FFFFFF 78%);border:1px solid rgba(217,119,6,.28);box-shadow:0 2px 8px rgba(217,119,6,.06);border-radius:var(--radius)}
+.card-mint,.grad-mint{background:linear-gradient(135deg,#E3FAEF 0%,#FFFFFF 78%);border:1px solid rgba(47,143,107,.28);box-shadow:0 2px 8px rgba(47,143,107,.06);border-radius:12px}
+.card-white{background:linear-gradient(180deg,#FAF9FF 0%,#FFFFFF 65%);border:1px solid rgba(20,33,61,.10);box-shadow:0 2px 8px rgba(20,33,61,.05);border-radius:var(--radius)}
 .grad-orange-soft{background:linear-gradient(135deg,#FF6D40 0%,#FF906B 100%);color:#fff}
-
-/* Digital-first Liquid Glass UI (soft translucent gradients + blur + xs shadow) */
-.glass-card{background:linear-gradient(135deg,rgba(255,255,255,.78) 0%,rgba(248,246,255,.68) 100%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(20,33,61,.06);border-radius:var(--radius)}
-.glass-peach{background:linear-gradient(135deg,rgba(255,237,230,.82) 0%,rgba(255,255,255,.76) 100%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,90,40,.22);box-shadow:0 2px 10px rgba(255,90,40,.06);border-radius:var(--radius)}
-.glass-lav{background:linear-gradient(135deg,rgba(238,233,255,.82) 0%,rgba(255,255,255,.76) 100%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(45,43,107,.18);box-shadow:0 2px 10px rgba(45,43,107,.06);border-radius:var(--radius)}
-.glass-mint{background:linear-gradient(135deg,rgba(225,249,238,.85) 0%,rgba(255,255,255,.80) 100%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(47,143,107,.28);box-shadow:0 2px 10px rgba(47,143,107,.06);border-radius:12px}
-.page-ambient{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 86% 18%,rgba(255,90,40,.08),transparent 42%),radial-gradient(circle at 12% 82%,rgba(45,43,107,.07),transparent 45%)}
+.tw tr.thead-row{background:linear-gradient(90deg,#FF5A28 0%,#FF7C52 100%)}
+.tw tr.thead-row th{background:transparent}
+.tw tr.tbody-row{background:#F8F6FF}
+.tw tr.tbody-row.alt{background:#FFFFFF}
+.tw tr.tbody-row td{background:transparent}
 
 
