@@ -451,3 +451,58 @@ Add `lav-card` alongside `issue` (`<div class="issue lav-card">`) on alternating
   </div>
 </div>
 ```
+
+---
+
+# v2.1 Additions: MacBook Window Card, Lucide/Feather Icons & ECharts / AntV G2
+
+## MacBook-Style Window Card (`.mac-win`)
+
+Use for terminal output previews, config previews, AND wrapping charts so every visual panel shares the same clean macOS-style header (3 round dots `#FF5F56`, `#FFBD2E`, `#27C93F` + linear-gradient bar):
+
+```html
+<div class="mac-win">
+  <div class="mac-head">
+    <div class="mac-dots">
+      <i style="background:#FF5F56"></i>
+      <i style="background:#FFBD2E"></i>
+      <i style="background:#27C93F"></i>
+    </div>
+    <span class="mac-title">Chart or Terminal Title</span>
+    <span class="chip solid" style="font-size:9.5px;line-height:1.5">Badge</span>
+  </div>
+  <div class="mac-body">
+    <!-- Terminal rows or ECharts/G2 container -->
+  </div>
+</div>
+```
+
+## Lucide / Feather Icon Guidance (`24x24` stroke-only)
+
+Prefer **Lucide** (`lucide.dev`, ISC) and **Feather** (`feathericons.com`, MIT) stroke-only SVGs (`stroke-width="2"`, `fill="none"`) for UI, CLI, git, security, and infrastructure cards (`shield`, `zap`, `cpu`, `terminal`, `git-branch`, `git-commit`, `layers`, `database`, `lock`, `credit-card`, `users`, `alert-triangle`, `check-circle`). Never use flat dark solid rectangles inside diagrams — apply `.grad-mint`, `.grad-peach-soft`, `.grad-lav-soft`, or `.grad-mint-solid` linear gradients instead.
+
+## Chart Libraries (Apache ECharts 6 SVG + AntV G2 Liquid)
+
+Load `echarts@6` (required for `chord`, `radar`, `gauge`, and `borderRadius` rounded doughnut) and `@antv/g2@5` (for `type: 'liquid'` water-wave diagrams). Always set `renderer: 'svg'` and `animation: false` in ECharts so Chromium prints crisp vector graphics with zero mid-animation frames:
+
+```javascript
+// Rounded-corner Doughnut (ECharts)
+const chart = echarts.init(el, null, { renderer: 'svg' });
+chart.setOption({
+  animation: false,
+  series: [{
+    type: 'pie',
+    radius: ['42%', '72%'],
+    itemStyle: { borderRadius: 10, borderColor: '#fff', borderWidth: 2 },
+    data: [...]
+  }]
+});
+
+// Radar / Gauge / Chord (ECharts 6)
+// Use `type: 'radar'`, `type: 'gauge'`, or `type: 'chord'` with `animation: false`.
+
+// Liquid Water Wave (AntV G2 5)
+const g2 = new G2.Chart({ container: el, autoFit: true, renderer: new G2.Renderer() });
+g2.options({ type: 'liquid', data: 0.87, animate: false, style: { outlineBorder: 4, outlineDistance: 6 } });
+g2.render();
+```

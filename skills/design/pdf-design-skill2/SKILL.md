@@ -17,19 +17,17 @@ An upgraded, non-destructive evolution of the **Orange Report** design system (`
    - Solid white elevated summary banner (`cv-sub-card`) + circular arrow button.
    - 7-module Bento Showcase (`cv-bento` + `.bgrid` alternating `--peach` `.bitem` and `--lav` `.bitem.lav` + `.bitem.wide`).
    - Bottom Creator Attribution Card (`cv-author`) with `AccountSmallIcon` and clickable portfolio/GitHub pills.
-2. **Custom SVG Icon Set (`ICONS_V2` in `references/components.md`):**
-   - **`Idea01Icon`** (AnimateIcons / Hugeicons, MIT License): used both as custom list bullets (`ul.bl li::before` via UTF-8 SVG data URI) and inside `.why-row` / `.why-ic` takeaway banners.
-   - **`MessageCircleIcon`** (`chat`) & **`AccountSmallIcon`** (`user`, static print-safe paths without `<animate>` / `stroke-dashoffset`).
-   - Additional stroke-only icons: `globe`, `server`, `code`, plus all original `ICONS` (`money`, `shield`, `target`, `bolt`, `search`, `mail`, `alert`, `tick`, `arrow`).
+2. **Icon Set (`Lucide` / `Feather` + `ICONS_V2` in `references/components.md`):**
+   - Use **Lucide** (`lucide.dev`, ISC) and **Feather** (`feathericons.com`, MIT) `24x24` stroke-only icons (`stroke-width: 2`, `fill="none"`) across cards, diagrams, and technical UIs alongside `Idea01Icon`, `MessageCircleIcon`, and `AccountSmallIcon`.
    - Keep the MIT / Lucide / Feather / Hugeicons attribution comment in generated HTML.
-3. **Visual Flow & Comparison Components:**
-   - **4-Step Visual Flow Diagram (`.vflow`):** Connected `.vstep` cards with circular `.vic` icon badges and `.varr` arrow connectors.
-   - **Side-by-Side Comparison Cards (`.sms-cmp`):** Plain (`.sms-box`) vs Branded (`.sms-box.good`) cards.
-   - **Alternating Issue Cards:** Alternate `.issue` (`--peach`) and `.issue.lav-card` (`--lav`) so consecutive modules never look monotonous.
-   - **2-Column Lists & Sub-Boxes:** `.bl2` for compact 2-column bullet lists and `.split2` + `.subbox` for paired sub-lists.
-4. **Full-Page Balance & `/humanizer` Prose Pass:**
-   - Eliminate awkward bottom whitespace by pairing each page with a `.why-row` takeaway, `.vflow` diagram, or 3-step `.tl` onboarding roadmap on the final page.
-   - Keep Bangla prose natural and human (strip excessive em-dashes and promotional puffery).
+3. **MacBook Window Frame (`.mac-win`) & Soft Linear Gradients:**
+   - Wrap terminal previews and data visualizations in `.mac-win` (3 round macOS dots `#FF5F56`, `#FFBD2E`, `#27C93F` + linear-gradient `.mac-head` + `.mac-body`).
+   - **Never** put harsh flat solid boxes inside flow diagrams; always use soft linear gradients (`.grad-mint`, `.grad-peach-soft`, `.grad-lav-soft`, `.grad-mint-solid`).
+4. **Vector Charts (`Apache ECharts 6` + `AntV G2 5`):**
+   - For rich benchmark/analytics visuals inside `.mac-win` cards, use **Apache ECharts 6** (`renderer: 'svg'`, `animation: false`) for **Rounded-Corner Doughnut**, **Customized Radar**, **Metric Gauge**, and **Chord** diagrams, or **AntV G2 5** for **Liquid Water-Wave** metrics (`animate: false`).
+5. **Visual Flow, Zero-Gap Flex Balance & Fonts:**
+   - Use `.vflow`, `.sms-cmp`, alternating `.issue` / `.issue.lav-card`, `.pgnum-v2` (`76px`), and `.phead` + `.pbody` (`justify-content: space-between`) so pages never leave large blank bottom gaps **without** inventing filler text.
+   - Default to `SolaimanLipi` (`'Inter','Solaiman',sans-serif`), or use Google Fonts (`Tiro Bangla` + `Hind Siliguri` + `Plus Jakarta Sans` + `JetBrains Mono`) when requested. Run a `/humanizer` pass on all prose.
 
 ## Pipeline & QA
 

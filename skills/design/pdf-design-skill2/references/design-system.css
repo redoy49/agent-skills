@@ -206,3 +206,23 @@ ul.bl li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6p
 .cv-foot{position:absolute;left:56px;right:56px;bottom:38px;border-top:1px solid rgba(255,255,255,.32);padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#fff}
 .cv-foot b{font-weight:700}
 .sd-contact-logo{width:48px;height:48px;border-radius:50%;background:#fff;object-fit:cover;border:1.5px solid rgba(20,33,61,.12);box-shadow:var(--sh);flex-shrink:0}
+
+/* === v2.1 Upgrades: MacBook Window Frame, Soft Gradients, 76px Page Number & Flex Balance === */
+.pgnum-v2{position:absolute;right:48px;top:30px;font-size:76px;font-weight:800;letter-spacing:-0.04em;line-height:1;color:rgba(255,90,40,.18)}
+.inner.flex-col{display:flex;flex-direction:column}
+.phead{flex-shrink:0}
+.pbody{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:14px}
+
+.mac-win{background:#fff;border:1px solid rgba(20,33,61,.12);box-shadow:0 4px 14px rgba(20,33,61,.06);border-radius:var(--radius);overflow:hidden}
+.mac-head{background:linear-gradient(90deg,#EEE9FF 0%,#FFF4F0 100%);border-bottom:1px solid rgba(45,43,107,.12);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mac-dots{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.mac-dots i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.mac-title{font-family:'JetBrains Mono','Inter','Solaiman',monospace;font-size:10.8px;font-weight:700;color:var(--pnavy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mac-body{padding:12px 14px;background:linear-gradient(180deg,#FAF9FF 0%,#FFFFFF 100%)}
+
+.grad-mint{background:linear-gradient(135deg,#E7FAF2 0%,#FFFFFF 72%);border:1px solid rgba(47,143,107,.32)}
+.grad-mint-solid{background:linear-gradient(135deg,#257A5B 0%,#3BB285 100%);color:#fff}
+.grad-orange-solid{background:linear-gradient(135deg,#FF5A28 0%,#FF8256 100%);color:#fff}
+.grad-lav-soft{background:linear-gradient(135deg,#EEE9FF 0%,#FFFFFF 72%);border:1px solid rgba(45,43,107,.22)}
+.grad-peach-soft{background:linear-gradient(135deg,#FFEDE6 0%,#FFFFFF 72%);border:1px solid rgba(255,90,40,.28)}
+
