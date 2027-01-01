@@ -20,21 +20,23 @@ An upgraded, non-destructive evolution of the **Orange Report** design system (`
 2. **Icon Set (`Lucide` / `Feather` + `ICONS_V2` in `references/components.md`):**
    - Use **Lucide** (`lucide.dev`, ISC) and **Feather** (`feathericons.com`, MIT) `24x24` stroke-only icons (`stroke-width: 2`, `fill="none"`) across cards, diagrams, and technical UIs alongside `Idea01Icon`, `MessageCircleIcon`, and `AccountSmallIcon`.
    - Keep the MIT / Lucide / Feather / Hugeicons attribution comment in generated HTML.
-3. **MacBook Window Frame (`.mac-win` — Terminal / Code / Prompts ONLY):**
+3. **MacBook Window Frame (`.mac-win` & `.mac-win.mac-cmd` — Terminal / Code / Prompts ONLY):**
    - Use `.mac-win` (3 round macOS dots `#FF5F56`, `#FFBD2E`, `#27C93F` + linear-gradient `.mac-head`) **strictly** for CLI terminal output, code blocks, config snippets, and AI prompt cards — never for charts.
-4. **PDF-Safe Soft Linear Gradients & Seamless Tables:**
-   - Use opaque pastel linear gradients (`.card-peach`, `.card-lav`, `.card-amber`, `.card-mint`, `.card-white`) and `#FFFFFF` `.mac-body` — avoid `backdrop-filter` / `rgba` overlays in Chromium PDF prints so PDF viewers never render pink/magenta alpha artifacts.
-   - Apply table header gradients to `tr.thead-row` (not per `<th>`) so multi-column headers form one smooth gradient, and keep `.pbody` `gap: 16px` (`justify-content: flex-start`) for consistent section spacing.
+   - Use `.mac-win.mac-cmd` for compact 3-dot command blocks nested inside content cards.
+4. **PDF-Safe Soft Linear Gradients, Pill Radius & Tables with Column Borders:**
+   - Use opaque pastel linear gradients (`.card-peach`, `.card-lav`, `.card-amber`, `.card-mint`, `.card-white`) and `#FFFFFF` `.mac-body` — **never** use undefined `.glass-*`, `.page-ambient`, `backdrop-filter`, or `rgba` overlays in Chromium PDF prints (they cause pink/magenta alpha artifacts).
+   - Apply table header gradients to `tr.thead-row` (not per `<th>`), include vertical column borders (`.tw th + th` and `.tw td + td`), use full `border-radius: 999px` on `.pill`/`.chip`, and keep `.pbody` `justify-content: flex-start; gap: 12px` + `.tl { gap: 10px }` for tight, consistent spacing.
 5. **Vector Charts (`Apache ECharts 6` + `AntV G2 5`):**
-   - Place **Apache ECharts 6** (`renderer: 'svg'`, `animation: false` — Rounded Doughnut, Radar, Gauge, Chord) and **AntV G2 5** (`type: 'liquid'` water-wave with `#FFFFFF` label text on orange fill) inside clean `.glass-peach` / `.glass-lav` chart cards. Keep visuals higher than prose.
-5. **Visual Flow, Zero-Gap Flex Balance & Fonts:**
-   - Use `.vflow`, `.sms-cmp`, alternating `.issue` / `.issue.lav-card`, `.pgnum-v2` (`76px`), and `.phead` + `.pbody` (`justify-content: space-between`) so pages never leave large blank bottom gaps **without** inventing filler text.
-   - Default to `SolaimanLipi` (`'Inter','Solaiman',sans-serif`), or use Google Fonts (`Tiro Bangla` + `Hind Siliguri` + `Plus Jakarta Sans` + `JetBrains Mono`) when requested. Run a `/humanizer` pass on all prose.
+   - Place **Apache ECharts 6** (`renderer: 'svg'`, `animation: false` — Rounded Doughnut, Radar, Gauge, Chord) and **AntV G2 5** (`type: 'liquid'` water-wave with `#FFFFFF` label text on orange fill) inside `.card-peach`, `.card-lav`, or `.card-white` chart cards. Keep visuals higher than prose.
+   - Keep chart headers clean — do **not** add chart-type badge chips (`Doughnut`, `Radar`, `Gauge`, `Chord`, `G2 Wave`). On Doughnut charts, use `radius: ['36%', '58%']`, `overflow: 'none'`, `fontWeight: 500`, and `textBorderWidth: 0` so multi-digit labels stay crisp and untruncated.
+6. **Visual Flow, Zero-Gap Balance & Fonts (`SolaimanLipi` Default + Google Fonts Opt):**
+   - Use `.vflow`, `.sms-cmp`, alternating `.issue` / `.issue.lav-card`, `.pgnum-v2` (`76px`), and `.phead` + `.pbody` (`justify-content: flex-start`) so pages stay balanced without inventing filler text.
+   - Keep `SolaimanLipi` (`assets/fonts/SolaimanLipi.ttf` + `SolaimanLipi-Bold.ttf`, `'Inter','Solaiman',sans-serif`) as the primary default font rule. Optionally pair Google Fonts (`Tiro Bangla` + `Hind Siliguri` + `Plus Jakarta Sans` + `JetBrains Mono`) when requested. Run a `/humanizer` pass on all prose.
 
 ## Pipeline & QA
 
 1. Copy `assets/fonts/SolaimanLipi.ttf` and `assets/fonts/SolaimanLipi-Bold.ttf` into `fonts/` next to the HTML file.
-2. Load `references/design-system.css` verbatim into `<style>`, plus the `IDEA_BULLET_URI` rule from `references/components.md`.
-3. Every `font-family` declaration must end in `,'Solaiman'`.
+2. Read `references/design-system.css` with `.lstrip("\ufeff")` (UTF-8 BOM guard so `:root` tokens never break) into `<style>`, plus the `IDEA_BULLET_URI` rule from `references/components.md`.
+3. For the default `SolaimanLipi` font stack, every `font-family` declaration must end in `,'Solaiman'` (when using the optional Google Fonts pairing, verify loaded families via `document.fonts`).
 4. Render with Playwright/Chromium (using `width='210mm'`, `height='297mm'`, `print_background=True`, `prefer_css_page_size=True`).
 5. Run the bounding-rect overflow check (`contentBottom <= footTop`) on every `.page` and visually inspect every rendered page PNG before presenting the final PDF.

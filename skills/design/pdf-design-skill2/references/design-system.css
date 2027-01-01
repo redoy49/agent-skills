@@ -207,18 +207,26 @@ ul.bl li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6p
 .cv-foot b{font-weight:700}
 .sd-contact-logo{width:48px;height:48px;border-radius:50%;background:#fff;object-fit:cover;border:1.5px solid rgba(20,33,61,.12);box-shadow:var(--sh);flex-shrink:0}
 
-/* === v2.2 Upgrades: MacBook Window Frame, PDF-Safe Linear Gradients, 76px Page Number & Uniform Gaps === */
+/* === v2.2 & v2.3 Upgrades: MacBook Frame (.mac-win / .mac-cmd), PDF-Safe Linear Gradients, Table Column Borders, 999px Pills & Tight Gaps === */
 .pgnum-v2{position:absolute;right:48px;top:30px;font-size:76px;font-weight:800;letter-spacing:-0.04em;line-height:1;color:rgba(255,90,40,.18)}
 .inner.flex-col{display:flex;flex-direction:column}
 .phead{flex-shrink:0}
-.pbody{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:16px}
+.pbody{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:12px}
+.tl{gap:10px}
+.pill,.chip{border-radius:999px}
 
 .mac-win{background:#fff;border:1px solid rgba(20,33,61,.12);box-shadow:0 3px 10px rgba(20,33,61,.06);border-radius:var(--radius);overflow:hidden}
+.mac-win.mac-cmd{border-radius:11px;box-shadow:0 1px 4px rgba(20,33,61,.05);margin-top:8px}
 .mac-head{background:linear-gradient(90deg,#EEE9FF 0%,#FFF4F0 100%);border-bottom:1px solid rgba(45,43,107,.12);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mac-win.mac-cmd .mac-head{padding:5px 10px}
 .mac-dots{display:flex;gap:6px;align-items:center;flex-shrink:0}
 .mac-dots i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.mac-win.mac-cmd .mac-dots{gap:5px}
+.mac-win.mac-cmd .mac-dots i{width:7.5px;height:7.5px}
 .mac-title{font-family:'JetBrains Mono','Inter','Solaiman',monospace;font-size:10.5px;font-weight:700;color:var(--pnavy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mac-win.mac-cmd .mac-title{font-size:9.5px}
 .mac-body{padding:15px 16px;background:#fff}
+.mac-win.mac-cmd .mac-body{padding:8px 10px}
 
 /* Opaque PDF-safe soft pastel linear gradients (prevents Chromium PDF alpha/backdrop-filter magenta tint bugs) */
 .card-peach,.grad-peach-soft{background:linear-gradient(135deg,#FFEDE6 0%,#FFFFFF 76%);border:1px solid rgba(255,90,40,.20);box-shadow:0 2px 8px rgba(20,33,61,.05);border-radius:var(--radius)}
@@ -229,8 +237,10 @@ ul.bl li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6p
 .grad-orange-soft{background:linear-gradient(135deg,#FF6D40 0%,#FF906B 100%);color:#fff}
 .tw tr.thead-row{background:linear-gradient(90deg,#FF5A28 0%,#FF7C52 100%)}
 .tw tr.thead-row th{background:transparent}
+.tw th + th{border-left:1px solid rgba(255,255,255,.32)}
 .tw tr.tbody-row{background:#F8F6FF}
 .tw tr.tbody-row.alt{background:#FFFFFF}
 .tw tr.tbody-row td{background:transparent}
+.tw td + td{border-left:1px solid rgba(20,33,61,.09)}
 
 

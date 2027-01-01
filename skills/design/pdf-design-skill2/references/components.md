@@ -454,13 +454,14 @@ Add `lav-card` alongside `issue` (`<div class="issue lav-card">`) on alternating
 
 ---
 
-# v2.1 Additions: MacBook Window Card, Lucide/Feather Icons & ECharts / AntV G2
+# v2.1–v2.3 Additions: MacBook Windows, PDF-Safe Cards, Lucide/Feather & ECharts / AntV G2
 
-## MacBook-Style Window Card (`.mac-win` — Terminal / Code / Prompts ONLY)
+## MacBook-Style Window Card (`.mac-win` & `.mac-win.mac-cmd` — Terminal / Code / Prompts ONLY)
 
-Use `.mac-win` **exclusively** for CLI terminal output previews, code snippets, config previews, and AI prompt examples. Do **not** wrap charts or data graphs inside `.mac-win` — charts belong inside clean `.glass-peach` / `.glass-lav` / `.card` containers:
+Use `.mac-win` **exclusively** for CLI terminal output previews, code snippets, config previews, and AI prompt examples. Do **not** wrap charts or data graphs inside `.mac-win` — charts belong inside clean `.card-peach` / `.card-lav` / `.card-white` containers:
 
 ```html
+<!-- Standard Preview Card -->
 <div class="mac-win">
   <div class="mac-head">
     <div class="mac-dots">
@@ -475,34 +476,61 @@ Use `.mac-win` **exclusively** for CLI terminal output previews, code snippets, 
     <!-- Terminal lines, code, or prompts ONLY -->
   </div>
 </div>
+
+<!-- Compact Mini Command Snippet (inside step/setup cards) -->
+<div class="mac-win mac-cmd">
+  <div class="mac-head">
+    <div class="mac-dots">
+      <i style="background:#FF5F56"></i>
+      <i style="background:#FFBD2E"></i>
+      <i style="background:#27C93F"></i>
+    </div>
+    <span class="mac-title">powershell • snippet</span>
+  </div>
+  <div class="mac-body"><code>winget install ...</code></div>
+</div>
 ```
 
 ## Lucide / Feather Icon Guidance (`24x24` stroke-only)
 
-Prefer **Lucide** (`lucide.dev`, ISC) and **Feather** (`feathericons.com`, MIT) stroke-only SVGs (`stroke-width="2"`, `fill="none"`) for UI, CLI, git, security, and infrastructure cards (`shield`, `zap`, `cpu`, `terminal`, `git-branch`, `git-commit`, `layers`, `database`, `lock`, `credit-card`, `users`, `alert-triangle`, `check-circle`). Never use flat dark solid rectangles inside diagrams — apply **Liquid Glass** (`.glass-mint`, `.glass-peach`, `.glass-lav`) or soft linear gradients (`.grad-mint`, `.grad-peach-soft`, `.grad-lav-soft`) over `.page-ambient`.
+Prefer **Lucide** (`lucide.dev`, ISC) and **Feather** (`feathericons.com`, MIT) stroke-only SVGs (`stroke-width="2"`, `fill="none"`) for UI, CLI, git, security, and infrastructure cards (`shield`, `zap`, `cpu`, `terminal`, `git-branch`, `git-commit`, `layers`, `database`, `lock`, `credit-card`, `users`, `alert-triangle`, `check-circle`). Never use flat dark solid rectangles or Chromium `backdrop-filter` / `.glass-*` overlays — use opaque PDF-safe linear gradients (`.card-peach`, `.card-lav`, `.card-amber`, `.card-mint`, `.card-white`).
+
+## Seamless Tables with Vertical Column Borders (`.tw`)
+
+Use `tr.thead-row` and `tr.tbody-row` / `tr.tbody-row.alt` so multi-column table headers share one smooth orange gradient while `.tw th + th` and `.tw td + td` draw crisp column dividers.
 
 ## Chart Libraries (Apache ECharts 6 SVG + AntV G2 Liquid)
 
-Load `echarts@6` (for `chord`, `radar`, `gauge`, and `borderRadius` rounded doughnut) and `@antv/g2@5` (for `type: 'liquid'` water-wave diagrams) inside clean `.glass-peach` / `.glass-lav` chart cards. Always set `renderer: 'svg'` and `animation: false` in ECharts, and use crisp `#FFFFFF` centered text inside filled orange Liquid Water-Wave circles:
+Load `echarts@6` (for `chord`, `radar`, `gauge`, and `borderRadius` rounded doughnut) and `@antv/g2@5` (for `type: 'liquid'` water-wave diagrams) inside `.card-peach` / `.card-lav` / `.card-white` cards. Keep chart headers clean (never add `Doughnut` / `Radar` / `Gauge` badge chips). Always set `renderer: 'svg'` and `animation: false` in ECharts, keep Gauge `radius: '74%'`–`'78%'`, and use `#FFFFFF` centered text inside filled orange Liquid Water-Wave circles:
 
 ```javascript
-// Rounded-corner Doughnut (ECharts)
+// Rounded-corner Doughnut (ECharts — crisp medium-weight labels, untruncated)
 const chart = echarts.init(el, null, { renderer: 'svg' });
 chart.setOption({
   animation: false,
   series: [{
     type: 'pie',
-    radius: ['42%', '72%'],
+    radius: ['36%', '58%'],
     itemStyle: { borderRadius: 10, borderColor: '#fff', borderWidth: 2 },
+    label: { show: true, formatter: '{c}', overflow: 'none', fontSize: 10.5, fontWeight: 500, color: '#14213D', textBorderWidth: 0 },
+    labelLine: { length: 6, length2: 5 },
     data: [...]
   }]
 });
 
 // Radar / Gauge / Chord (ECharts 6)
-// Use `type: 'radar'`, `type: 'gauge'`, or `type: 'chord'` with `animation: false`.
+// Use `type: 'radar'`, `type: 'gauge'` (radius: '74%'), or `type: 'chord'` with `animation: false`.
 
 // Liquid Water Wave (AntV G2 5)
 const g2 = new G2.Chart({ container: el, autoFit: true, renderer: new G2.Renderer() });
 g2.options({ type: 'liquid', data: 0.87, animate: false, style: { outlineBorder: 4, outlineDistance: 6 } });
 g2.render();
+```
+
+## CSS BOM Guard & Optional Google Fonts Pairing
+
+Strip UTF-8 BOM before injecting CSS so `:root` tokens never break on Windows (`css = Path('design-system.css').read_text(encoding='utf-8').lstrip('\ufeff')`). Keep `SolaimanLipi` as the default primary Bangla font; when a project explicitly requests web fonts, add:
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Tiro+Bangla&display=swap" rel="stylesheet">
 ```
