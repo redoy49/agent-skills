@@ -28,7 +28,7 @@ readable, not so anything discovers them. Antigravity discovers a skill by
 | [`nextjs-production-stack`](skills/web/nextjs-production-stack/SKILL.md) | web | any Next.js App Router work: new project, feature, page/route, form, auth, DB schema, tests, Vercel deploy | `templates/AGENTS.md` project rule |
 | [`web-scraping`](skills/web/web-scraping/SKILL.md) | web | scraping, crawling, data extraction, browser-automation bots, bypassing blocks, or turning a URL into structured data | `references/` + `scripts/` |
 | [`pdf-design`](skills/design/pdf-design/SKILL.md) | design | building polished multi-page Bangla/English PDF reports as HTML+Chromium (audit reports, ebooks, proposals, playbooks) | `assets/fonts/` + `references/` |
-| [`paperforge`](skills/design/paperforge/SKILL.md) | design | publication-grade Orange Report v2 PDFs: Bento cover, Specular Glass (`.card-*`), Shadow-XS, MacBook `.mac-win`/`.mac-cmd`, Lucide/Feather icons, ECharts 6 / AntV G2 charts | `assets/fonts/` + `references/` |
+| [`paperforge`](skills/design/paperforge/SKILL.md) | design | publication-grade Orange Report v2 PDFs: Bento cover (Road cover fallback), Specular Glass (`.card-*`) PDF default, Shadow-XS, Frosted Web-only, `.mac-win`/`.mac-cmd`, Lucide/Feather icons, ECharts 6 / AntV G2 charts, `tint_specular()` theming, `SolaimanLipi` mixed-script guard | `assets/fonts/` + `references/` |
 | [`codewarden`](skills/dev/codewarden/SKILL.md) | dev | setting up or auditing `Biome`, `ESLint`, `Ruff`, `tsc`, `husky`+`lint-staged`, CI, `ocr`, `CodeRabbit`, optional `Kodus AI`, `agy-fast`, `rtk`, and `trace-mcp` | `templates/` + `scripts/doctor.mjs` |
 
 <!-- add a row per new skill; keep the Trigger column short and concrete -->
@@ -54,6 +54,19 @@ discovered at app start. Content edits to an existing skill need no restart.
 
 `templates/` files are **not** installed by the agent: copy `templates/AGENTS.md`
 to `<project>/AGENTS.md` and fill in the placeholders.
+
+## Master Prompts
+
+### PaperForge — PDF Generation Master Prompt
+
+```text
+Use the PaperForge skill (`skills/design/paperforge`) and `/humanizer` to design and render a polished, visual-first A4 PDF (`794×1122px`) for [TOPIC / AUDIENCE / LANGUAGE: Bangla+English].
+
+1. Cover & Flow: Use the Solid Bento Cover (`.cover.geo-cover` with circular logo, summary banner, 7-module Bento showcase, and creator footer) by default — or Classic Road Cover (`.cover`) if a minimal editorial cover fits better — plus `.pgnum-v2` (`76px`) on inner pages.
+2. Card & Component Rules: Use `#5` Specular Glass (`.card-peach`, `.card-lav`, `.card-amber`, `.card-mint`, `.card-white`) as the PDF card default and `#2` `.card-shadow-xs` for clean inner tiles; keep `.chip` `1px` borders on `.card-lav`, solid `--orange` circle numbers, `.tw` gradient headers with vertical column borders, and `.mac-win` / `.mac-win.mac-cmd` strictly for terminal/code/prompt blocks (never charts).
+3. Visuals & Typography: Favor charts/diagrams over walls of text using `Apache ECharts 6` (`renderer: 'svg'`, rounded Doughnut `radius: ['36%', '58%']`, `overflow: 'none'`, no badge chips in chart headers) or `AntV G2 5` Liquid Wave, `Lucide`/`Feather` `24x24` stroke icons (zero emoji), bundled `SolaimanLipi` (`'Inter','Solaiman',sans-serif`) across all mixed-script text, and `tint_specular()` if a custom brand hex is requested.
+4. Build & Verify: Strip UTF-8 BOM from CSS (`.lstrip("\ufeff")`), render strictly via Playwright/Chromium (never `weasyprint`/`wkhtmltopdf`), verify `overflow: False` (`contentBottom <= footTop`) on every page, and visually inspect every rendered page PNG before delivering the final PDF.
+```
 
 ## Writing the next skill
 

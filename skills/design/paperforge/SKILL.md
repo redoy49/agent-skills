@@ -73,3 +73,14 @@ def tint_specular(hex_color, border_alpha=0.15, shadow_alpha=0.16):
        b.close()
    ```
 4. Verify `document.fonts` when pairing Google Fonts, run a bounding-rect overflow check (`contentBottom <= footTop`) on every `.page`, and visually inspect every rendered page PNG before presenting the final PDF.
+
+## Master Prompt (Copy-Ready)
+
+```text
+Use the PaperForge skill (`skills/design/paperforge`) and `/humanizer` to design and render a polished, visual-first A4 PDF (`794×1122px`) for [TOPIC / AUDIENCE / LANGUAGE: Bangla+English].
+
+1. Cover & Flow: Use the Solid Bento Cover (`.cover.geo-cover` with circular logo, summary banner, 7-module Bento showcase, and creator footer) by default — or Classic Road Cover (`.cover`) if a minimal editorial cover fits better — plus `.pgnum-v2` (`76px`) on inner pages.
+2. Card & Component Rules: Use `#5` Specular Glass (`.card-peach`, `.card-lav`, `.card-amber`, `.card-mint`, `.card-white`) as the PDF card default and `#2` `.card-shadow-xs` for clean inner tiles; keep `.chip` `1px` borders on `.card-lav`, solid `--orange` circle numbers, `.tw` gradient headers with vertical column borders, and `.mac-win` / `.mac-win.mac-cmd` strictly for terminal/code/prompt blocks (never charts).
+3. Visuals & Typography: Favor charts/diagrams over walls of text using `Apache ECharts 6` (`renderer: 'svg'`, rounded Doughnut `radius: ['36%', '58%']`, `overflow: 'none'`, no badge chips in chart headers) or `AntV G2 5` Liquid Wave, `Lucide`/`Feather` `24x24` stroke icons (zero emoji), bundled `SolaimanLipi` (`'Inter','Solaiman',sans-serif`) across all mixed-script text, and `tint_specular()` if a custom brand hex is requested.
+4. Build & Verify: Strip UTF-8 BOM from CSS (`.lstrip("\ufeff")`), render strictly via Playwright/Chromium (never `weasyprint`/`wkhtmltopdf`), verify `overflow: False` (`contentBottom <= footTop`) on every page, and visually inspect every rendered page PNG before delivering the final PDF.
+```
