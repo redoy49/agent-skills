@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Environment doctor for dev-quality-gate.
- * Checks global CLIs, Antigravity MCP config (trace-mcp vs repomix), and local project gates.
+ * Checks core CLIs, Antigravity MCP config (trace-mcp vs repomix), and project gates.
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -24,7 +24,6 @@ function checkCmd(name, label, required = true) {
   const found = which(name);
   const tag = found ? "OK     " : required ? "MISSING" : "OPT    ";
   console.log(`[${tag}] ${label.padEnd(26)} ${found || "(not in PATH)"}`);
-  return Boolean(found);
 }
 
 console.log("=== Global Toolchain Check ===");
@@ -34,8 +33,7 @@ checkCmd("trace-mcp", "trace-mcp (Layer C)", true);
 checkCmd("rtk", "rtk-ai/rtk (Layer A)", true);
 checkCmd("ocr", "OpenCodeReview CLI", true);
 checkCmd("ruff", "Ruff (Python lint)", false);
-checkCmd("shellcheck", "ShellCheck (.sh lint)", false);
-checkCmd("sg", "ast-grep (codemods)", false);
+checkCmd("shellcheck", "ShellCheck (.sh only)", false);
 
 const mcpPath = path.join(os.homedir(), ".gemini", "config", "mcp_config.json");
 console.log("\n=== Antigravity MCP Config ===");
@@ -49,7 +47,7 @@ if (fs.existsSync(mcpPath)) {
       servers.includes(k),
     );
     console.log(`[${hasTrace ? "OK     " : "MISSING"}] trace-mcp registered in mcp_config.json`);
-    console.log(`[${hasRepomix ? "INFO   " : "INFO   "}] repomix registered: ${hasRepomix ? "yes (keep for remote repos only)" : "no"}`);
+    console.log(`[INFO   ] repomix registered: ${hasRepomix ? "yes (keep for remote repos only)" : "no"}`);
     if (graphPeers.length > 0) {
       console.log(`[WARN   ] Competing graph/LSP MCP(s) active alongside trace-mcp: ${graphPeers.join(", ")}`);
     } else {
@@ -59,7 +57,7 @@ if (fs.existsSync(mcpPath)) {
     console.log(`[WARN   ] Could not parse ${mcpPath}: ${err.message}`);
   }
 } else {
-  console.log(`[INFO   ] No ${mcpPath} found (using another IDE/CLI client?)`);
+  console.log(`[INFO   ] No ${mcpPath} found`);
 }
 
 const cwd = process.cwd();
