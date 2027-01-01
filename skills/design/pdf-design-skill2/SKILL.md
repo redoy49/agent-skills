@@ -23,8 +23,9 @@ An upgraded, non-destructive evolution of the **Orange Report** design system (`
 3. **MacBook Window Frame (`.mac-win` & `.mac-win.mac-cmd` — Terminal / Code / Prompts ONLY):**
    - Use `.mac-win` (3 round macOS dots `#FF5F56`, `#FFBD2E`, `#27C93F` + linear-gradient `.mac-head`) **strictly** for CLI terminal output, code blocks, config snippets, and AI prompt cards — never for charts.
    - Use `.mac-win.mac-cmd` for compact 3-dot command blocks nested inside content cards.
-4. **PDF-Safe Soft Linear Gradients, Pill Radius & Tables with Column Borders:**
-   - Use opaque pastel linear gradients (`.card-peach`, `.card-lav`, `.card-amber`, `.card-mint`, `.card-white`) and `#FFFFFF` `.mac-body` — **never** use undefined `.glass-*`, `.page-ambient`, `backdrop-filter`, or `rgba` overlays in Chromium PDF prints (they cause pink/magenta alpha artifacts).
+4. **Card Systems — PDF Specular Glass Default, Borderless Shadow-XS, Solid Frosted Glass (Web) & Table Borders:**
+   - **PDF Default (Specular Glass):** Use `.card-peach`, `.card-lav`, `.card-amber`, `.card-mint`, `.card-white` (3-stop opaque linear gradients + white specular rim + soft colored elevation) and `#FFFFFF` `.mac-body`. Never use undefined `.glass-*`, `.page-ambient`, `backdrop-filter`, or Bento Double-Bezel shells in Chromium PDF prints.
+   - **Companion Defaults:** Use `.card-shadow-xs` (`Borderless Shadow-XS`, with `.peach`/`.lav`/`.amber`/`.mint`) for clean minimal layouts, and `.card-frosted` (`Solid Frosted Glass`) **strictly for Web/HTML UIs** (never inside PDF print).
    - Apply table header gradients to `tr.thead-row` (not per `<th>`), include vertical column borders (`.tw th + th` and `.tw td + td`), use full `border-radius: 999px` on `.pill`/`.chip`, and keep `.pbody` `justify-content: flex-start; gap: 12px` + `.tl { gap: 10px }` for tight, consistent spacing.
 5. **Vector Charts (`Apache ECharts 6` + `AntV G2 5`):**
    - Place **Apache ECharts 6** (`renderer: 'svg'`, `animation: false` — Rounded Doughnut, Radar, Gauge, Chord) and **AntV G2 5** (`type: 'liquid'` water-wave with `#FFFFFF` label text on orange fill) inside `.card-peach`, `.card-lav`, or `.card-white` chart cards. Keep visuals higher than prose.

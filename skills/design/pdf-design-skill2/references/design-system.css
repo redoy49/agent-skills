@@ -228,12 +228,24 @@ ul.bl li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6p
 .mac-body{padding:15px 16px;background:#fff}
 .mac-win.mac-cmd .mac-body{padding:8px 10px}
 
-/* Opaque PDF-safe soft pastel linear gradients (prevents Chromium PDF alpha/backdrop-filter magenta tint bugs) */
-.card-peach,.grad-peach-soft{background:linear-gradient(135deg,#FFEDE6 0%,#FFFFFF 76%);border:1px solid rgba(255,90,40,.20);box-shadow:0 2px 8px rgba(20,33,61,.05);border-radius:var(--radius)}
-.card-lav,.grad-lav-soft{background:linear-gradient(135deg,#EEE9FF 0%,#FFFFFF 76%);border:1px solid rgba(45,43,107,.16);box-shadow:0 2px 8px rgba(20,33,61,.05);border-radius:var(--radius)}
-.card-amber{background:linear-gradient(135deg,#FFF5D6 0%,#FFFFFF 78%);border:1px solid rgba(217,119,6,.28);box-shadow:0 2px 8px rgba(217,119,6,.06);border-radius:var(--radius)}
-.card-mint,.grad-mint{background:linear-gradient(135deg,#E3FAEF 0%,#FFFFFF 78%);border:1px solid rgba(47,143,107,.28);box-shadow:0 2px 8px rgba(47,143,107,.06);border-radius:12px}
-.card-white{background:linear-gradient(180deg,#FAF9FF 0%,#FFFFFF 65%);border:1px solid rgba(20,33,61,.10);box-shadow:0 2px 8px rgba(20,33,61,.05);border-radius:var(--radius)}
+/* === v2.4 Default Card Systems: #5 PDF-Safe Specular Glass (PDF Default), #2 Borderless Shadow-XS & #3 Solid Frosted Glass (Web UI Default) === */
+/* #5 Specular Glass — PDF Default (3-stop opaque gradient + white specular rim + outer hairline, 0% Chromium PDF pink/alpha bug) */
+.card-peach,.grad-peach-soft{background:linear-gradient(155deg,#FFFFFF 0%,#FFF2EC 52%,#FFE5DA 100%);border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(255,90,40,.14),0 1px 2px rgba(20,33,61,.04),0 8px 20px -6px rgba(255,90,40,.16),inset 0 1.5px 0 #FFFFFF;border-radius:var(--radius)}
+.card-lav,.grad-lav-soft{background:linear-gradient(155deg,#FFFFFF 0%,#F3F0FF 52%,#E8E2FF 100%);border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(45,43,107,.12),0 1px 2px rgba(20,33,61,.04),0 8px 20px -6px rgba(45,43,107,.15),inset 0 1.5px 0 #FFFFFF;border-radius:var(--radius)}
+.card-amber{background:linear-gradient(155deg,#FFFFFF 0%,#FFF9E6 52%,#FFEFBF 100%);border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(217,119,6,.18),0 1px 2px rgba(20,33,61,.04),0 8px 20px -6px rgba(217,119,6,.15),inset 0 1.5px 0 #FFFFFF;border-radius:var(--radius)}
+.card-mint,.grad-mint{background:linear-gradient(155deg,#FFFFFF 0%,#ECFCF4 52%,#DAF7E8 100%);border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(47,143,107,.14),0 1px 2px rgba(20,33,61,.04),0 8px 20px -6px rgba(47,143,107,.15),inset 0 1.5px 0 #FFFFFF;border-radius:var(--radius)}
+.card-white{background:linear-gradient(155deg,#FFFFFF 0%,#FAF9FF 55%,#F3F2FA 100%);border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(20,33,61,.08),0 1px 2px rgba(20,33,61,.04),0 8px 20px -6px rgba(20,33,61,.09),inset 0 1.5px 0 #FFFFFF;border-radius:var(--radius)}
+
+/* #2 Borderless Shadow-XS — Clean Zero-Border Elevation (PDF + Web Default) */
+.card-shadow-xs{background:#FFFFFF;border:none;border-radius:var(--radius);box-shadow:0 1px 2px rgba(20,33,61,.05),0 4px 10px -2px rgba(20,33,61,.06)}
+.card-shadow-xs.peach{background:#FFF8F5}
+.card-shadow-xs.lav{background:#F7F5FF}
+.card-shadow-xs.amber{background:#FFFBEB}
+.card-shadow-xs.mint{background:#F3FCF7}
+
+/* #3 Solid Frosted Glass — Web/HTML UI Default ONLY (Never use inside Chromium PDF exports) */
+.card-frosted{background:rgba(255,255,255,.66);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.88);box-shadow:0 8px 24px -6px rgba(20,33,61,.12),inset 0 1px 0 rgba(255,255,255,.95);border-radius:var(--radius)}
+
 .grad-orange-soft{background:linear-gradient(135deg,#FF6D40 0%,#FF906B 100%);color:#fff}
 .tw tr.thead-row{background:linear-gradient(90deg,#FF5A28 0%,#FF7C52 100%)}
 .tw tr.thead-row th{background:transparent}

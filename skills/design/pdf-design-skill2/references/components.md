@@ -491,9 +491,15 @@ Use `.mac-win` **exclusively** for CLI terminal output previews, code snippets, 
 </div>
 ```
 
+## Card Systems (Specular Glass PDF Default, Shadow-XS & Frosted Web)
+
+- **PDF Default (`.card-peach`, `.card-lav`, `.card-amber`, `.card-mint`, `.card-white`):** 3-stop opaque pastel linear gradient + `1px` white specular rim + colored depth shadow (0% Chromium PDF pink/alpha bug).
+- **Minimal Default (`.card-shadow-xs` + `.peach`/`.lav`/`.amber`/`.mint`):** Zero-border subtle elevation over off-white surfaces.
+- **Web/HTML Default (`.card-frosted`):** Solid Frosted Glass (`backdrop-filter: blur(14px)`) over mesh backgrounds — **never** use in PDF exports.
+
 ## Lucide / Feather Icon Guidance (`24x24` stroke-only)
 
-Prefer **Lucide** (`lucide.dev`, ISC) and **Feather** (`feathericons.com`, MIT) stroke-only SVGs (`stroke-width="2"`, `fill="none"`) for UI, CLI, git, security, and infrastructure cards (`shield`, `zap`, `cpu`, `terminal`, `git-branch`, `git-commit`, `layers`, `database`, `lock`, `credit-card`, `users`, `alert-triangle`, `check-circle`). Never use flat dark solid rectangles or Chromium `backdrop-filter` / `.glass-*` overlays — use opaque PDF-safe linear gradients (`.card-peach`, `.card-lav`, `.card-amber`, `.card-mint`, `.card-white`).
+Prefer **Lucide** (`lucide.dev`, ISC) and **Feather** (`feathericons.com`, MIT) stroke-only SVGs (`stroke-width="2"`, `fill="none"`) for UI, CLI, git, security, and infrastructure cards (`shield`, `zap`, `cpu`, `terminal`, `git-branch`, `git-commit`, `layers`, `database`, `lock`, `credit-card`, `users`, `alert-triangle`, `check-circle`). Never use flat dark solid rectangles, `.glass-*`, `.page-ambient`, or `backdrop-filter` in PDFs — use the default Specular Glass card classes above.
 
 ## Seamless Tables with Vertical Column Borders (`.tw`)
 
